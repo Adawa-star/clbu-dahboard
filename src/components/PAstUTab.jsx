@@ -2,13 +2,16 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css'; // Import the editor styles
+import '../ForumStyles.css';
+import Panel from './Panel';
 
 export default function PAstUTab({ isModerator }) {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+  const [showEditor, setShowEditor] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newContent, setNewContent] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const fetchArticles = async () => {
     setLoading(true);
@@ -38,6 +41,7 @@ export default function PAstUTab({ isModerator }) {
     } else {
       setNewTitle("");
       setNewContent("");
+      setShowEditor(false);
       fetchArticles();
     }
   };
@@ -49,52 +53,89 @@ export default function PAstUTab({ isModerator }) {
   };
 
   return (
-  <div className="forum-page-container">
+  <Panel title="PAstU Monthly Articles">
     
-    {/* The new main heading */}
-    <h2 className="forum-page-title">PAstU Monthly Articles</h2>
-    
-    {/* THE MODERATOR WRITER SECTION */}
-    {isModerator && (
-      <div className="forum-editor-container">
-        <div className="forum-editor-header">
-          <span className="editor-avatar">M</span>
-          <h3>Write a New Article...</h3>
-        </div>
-        
-        <input 
-          type="text" 
-          className="forum-title-input"
-          placeholder="Article Title (e.g., Nov 2026: Jupiter Opposition)" 
-          value={newTitle} 
-          onChange={e => setNewTitle(e.target.value)}
-        />
-        
-        <div className="quill-wrapper">
-          <ReactQuill 
-            theme="snow" 
-            value={newContent} 
-            onChange={setNewContent} 
-            placeholder="Write your article content here..."
-          />
-        </div>
-        
-        <div className="forum-editor-footer">
-          <button className="forum-submit-btn" onClick={handlePublish}>
-            Submit Article
-          </button>
-        </div>
+    {/* 1. GUEST PROMPT (Not Logged In) */}
+    {!isModerator && (
+      <div className="guest-prompt">
+        Want to write articles of your own? <br/>
+        <span className="guest-prompt-link">Log in via the footer</span> to become a moderator.
       </div>
     )}
 
-    {/* FORUM THREAD LIST */}
+    {/* 2. MODERATOR VIEW (Logged In) */}
+    {isModerator && (
+      <div style={{ marginBottom: '20px' }}>
+        {!showEditor ? (
+          // The Big Green Button
+          <button 
+            className="create-post-btn" 
+            onClick={() => setShowEditor(true)}
+          >
+            + Create New Article
+          </button>
+        ) : (
+          // The Editor (Shows when button is clicked)
+          <div className="forum-editor-container">
+            <div className="forum-editor-header">
+              <span className="editor-avatar">M</span>
+              <h3>Write a New Article...</h3>
+            </div>
+            
+            <input 
+              type="text" 
+              className="forum-title-input"
+              placeholder="Article Title (e.g., Nov 2026: Jupiter Opposition)" 
+              value={newTitle} 
+              onChange={e => setNewTitle(e.target.value)}
+            />
+            
+            <div className="quill-wrapper">
+              <ReactQuill 
+                theme="snow" 
+                value={newContent} 
+                onChange={setNewContent} 
+                placeholder="Write your article content here..."
+              />
+            </div>
+            
+            <div className="forum-editor-footer">
+              <button className="forum-cancel-btn" onClick={() => setShowEditor(false)}>
+                Cancel
+              </button>
+              <button className="forum-submit-btn" onClick={handlePublish}>
+                Publish Article
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+
+    {/* SEARCH BAR */}
+<div style={{ marginBottom: '20px' }}>
+  <input 
+    type="text"
+    placeholder="Search articles by title..."
+    value={searchTerm}
+    onChange={(e) => setSearchTerm(e.target.value)}
+    className="search-input"
+  />
+</div>
+
+    {/* 3. FORUM THREAD LIST (Always Visible) */}
     {loading ? (
       <p>Loading articles...</p>
     ) : articles.length === 0 ? (
       <p>No articles yet. Check back soon!</p>
     ) : (
+   
       <div className="forum-thread-list">
-        {articles.map((article) => (
+  {articles
+    .filter((article) => 
+      article.title.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+    .map((article) => (
           <div className="forum-post" key={article.id}>
             
             <div className="forum-post-sidebar">
@@ -130,6 +171,6 @@ export default function PAstUTab({ isModerator }) {
         ))}
       </div>
     )}
-  </div>
+  </Panel>
 );
 }
