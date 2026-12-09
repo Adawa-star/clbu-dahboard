@@ -1,109 +1,96 @@
-/* Extra color variable so the footer headings also follow night mode */
-:root { --head-text: #f5efe6; }
-body.night { --head-text: #ff8a7c; }
+/* src/components/Footer.css */
 
 .site-footer {
-  background: var(--darker);
-  border-top: 4px solid var(--accent);   /* copper line on top */
-  margin-top: 40px;
-  padding: 40px 20px 28px;
+  background: var(--darker); /* Matches your nav tabs */
   color: var(--nav-text);
+  border-top: 1px solid var(--line);
+  padding: 40px 20px 20px;
+  margin-top: 50px;
 }
 
-/* 2 columns on phones */
 .site-footer-grid {
   max-width: 800px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 36px 30px;
+  gap: 30px 20px;
 }
 
-/* 4 columns on tablets and desktops */
-@media (min-width: 700px) {
-  .site-footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-  }
+.site-footer-grid section,
+.site-footer-grid nav {
+  display: flex;
+  flex-direction: column;
 }
 
 .site-footer h3 {
-  margin: 0 0 14px;
+  color: var(--white);
   font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
   font-weight: 700;
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--head-text);
+  letter-spacing: 1px;
+  margin: 0 0 15px 0;
 }
 
 .site-footer p {
-  margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1.5;
+  margin: 0;
 }
 
 .site-footer ul {
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
 }
 
-.site-footer li {
-  margin-bottom: 6px;
+.site-footer ul li {
+  margin-bottom: 10px;
 }
 
-.site-footer a {
-  display: inline-block;
-  padding: 3px 0;           /* bigger tap area on phones */
+.site-footer ul li a,
+.site-footer ul li button {
   color: var(--nav-text);
-  font-size: 0.9rem;
   text-decoration: none;
-  transition: color 0.2s ease-in-out;
-}
-
-.site-footer a:hover {
-  color: var(--head-text);
-}
-
-.site-footer a:focus-visible,
-.site-footer-btn:focus-visible {
-  outline: 2px solid var(--head-text);
-  outline-offset: 2px;
-}
-
-.site-footer-place {
-  font-size: 0.9rem !important;
-  margin-bottom: 12px !important;
-}
-
-/* Outlined copper button */
-.site-footer-btn {
+  font-size: 0.8rem;
+  transition: color 0.2s;
   background: transparent;
-  color: var(--accent);
-  border: 1.5px solid var(--accent);
-  border-radius: 6px;
-  padding: 10px 14px;
-  font: 600 0.85rem 'Inter', sans-serif;
+  border: none;
+  padding: 0;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  font-family: 'Inter', sans-serif;
+  text-align: left;
 }
 
-.site-footer-btn:hover {
-  background: var(--accent);
-  color: var(--darkest);
+.site-footer ul li a:hover,
+.site-footer ul li button:hover {
+  color: var(--accent);
 }
 
-/* Divider line + copyright */
 .site-footer-bottom {
   max-width: 800px;
-  margin: 36px auto 0 !important;
-  padding-top: 24px;
-  border-top: 1px solid rgba(201, 184, 168, 0.15);
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--dark);
   text-align: center;
-  font-size: 0.8rem !important;
-  color: #a8978a;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
-body.night .site-footer-bottom {
-  color: var(--muted);
+/* If you have a "Check Sky Conditions" button */
+.site-footer .footer-weather-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+}
+
+.site-footer .footer-weather-btn:hover {
+  background: var(--accent);
+  color: var(--white);
 }

@@ -1,0 +1,312 @@
+/* Add specific variables for the forum here */
+:root {
+  --forum-bg: #eef2f5;
+  --forum-border: #b0c4de;
+  --forum-text: #333333;
+  --forum-muted: #64748b;
+  --forum-avatar-bg: #6c5ce7;
+  --forum-post-bg: #ffffff;
+  --forum-meta-bg: #f2f4f7;
+  --forum-green: #218838;
+  --forum-green-hover: #1e7e34;
+  --forum-green-border: #1e7e34;
+}
+
+/* --- CLOUDYNIGHTS FORUM STYLE --- */
+
+.forum-editor-container {
+  background: var(--forum-bg);
+  border: 1px solid var(--forum-border);
+  border-radius: 4px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.forum-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #dce6f0;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--forum-border);
+}
+
+.forum-editor-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--forum-text);
+  font-family: 'Inter', sans-serif;
+}
+
+.editor-avatar {
+  background: var(--forum-avatar-bg);
+  color: var(--white);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.forum-title-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-bottom: 1px solid var(--forum-border);
+  font-size: 1rem;
+  font-weight: bold;
+  outline: none;
+}
+
+.quill-wrapper {
+  background: var(--forum-post-bg);
+}
+
+.quill-wrapper .ql-toolbar {
+  border: none;
+  border-bottom: 1px solid var(--forum-border);
+  background: #f8f9fa;
+}
+
+.quill-wrapper .ql-container {
+  border: none;
+  min-height: 150px;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.forum-editor-footer {
+  padding: 10px 15px;
+  background: var(--forum-bg);
+  border-top: 1px solid var(--forum-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.forum-submit-btn {
+  background: var(--forum-green);
+  color: var(--white);
+  border: 1px solid var(--forum-green-border);
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.forum-cancel-btn {
+  background: transparent;
+  color: var(--forum-text);
+  border: 1px solid var(--line);
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: 'Inter', sans-serif;
+}
+
+.forum-cancel-btn:hover {
+  background: var(--line);
+}
+
+/* Create Post Button & Guest Prompt */
+.create-post-btn {
+  width: 100%;
+  background-color: var(--forum-green);
+  color: var(--white);
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: 1px solid var(--forum-green-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.create-post-btn:hover {
+  background-color: var(--forum-green-hover);
+}
+
+.guest-prompt {
+  background: var(--forum-meta-bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--forum-text);
+  margin-bottom: 25px;
+  font-family: 'Inter', sans-serif;
+}
+
+.guest-prompt-link {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* The Displayed Posts */
+.forum-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.forum-post {
+  display: flex;
+  flex-direction: column;
+  background: var(--forum-post-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.forum-post-sidebar {
+  width: 100%;
+  background: var(--forum-meta-bg);
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  border-right: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.forum-avatar {
+  width: 35px;
+  height: 35px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--forum-muted);
+  margin-bottom: 0;
+}
+
+.forum-post-sidebar strong {
+  font-size: 0.85rem;
+  color: var(--forum-text);
+}
+
+.forum-rank {
+  font-size: 0.7rem;
+  color: var(--forum-muted);
+  background: var(--line);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.forum-post-count {
+  display: none;
+}
+
+.forum-post-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.forum-post-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.forum-post-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+  font-family: 'Inter', sans-serif;
+}
+
+.forum-date {
+  font-size: 0.75rem;
+  color: var(--forum-muted);
+}
+
+.forum-post-body {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--forum-text);
+  flex: 1;
+}
+
+.forum-post-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forum-delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* --- PAstU TAB MAIN LAYOUT --- */
+.forum-page-container {
+  width: 100%;
+}
+
+.forum-page-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-top: 0;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* --- DESKTOP VIEW (Screens larger than 600px) --- */
+@media (min-width: 600px) {
+  .forum-post {
+    flex-direction: row;
+  }
+
+  .forum-post-sidebar {
+    width: 130px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid var(--line);
+    border-bottom: none;
+    padding: 15px;
+  }
+
+  .forum-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .forum-post-count {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--forum-muted);
+    margin-top: 5px;
+  }
+
+  .forum-post-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

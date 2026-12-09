@@ -101,15 +101,18 @@ function App() {
       <main className="main-container">
         <Routes>
           {TABS.map((tab) => {
-            const Component = tab.Component;
-            return (
-              <Route 
-                key={tab.id} 
-                path={tab.path} 
-                element={tab.id === 'pastu' ? <Component isModerator={isModerator} /> : <Component />} 
-              />
-            );
-          })}
+          const Component = tab.Component;
+          // Check if the tab is pastu OR mods
+           const requiresModerator = tab.id === 'pastu' || tab.id === 'mods';
+  
+         return (
+        <Route 
+           key={tab.id} 
+           path={tab.path} 
+           element={requiresModerator ? <Component isModerator={isModerator} /> : <Component />} 
+       />
+       );
+       })}
         </Routes>
       </main>
 
